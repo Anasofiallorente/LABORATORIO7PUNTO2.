@@ -1,0 +1,39 @@
+@startuml
+
+
+abstract class Producto {
+  - codigo: int
+  - descripcion: String
+  - precio: double
+  
+  + Producto(codigo: int, descripcion: String, precio: double)
+  + {abstract} calcularPrecioVenta(): double
+  + {abstract} toString(): String
+  + getPrecio(): double
+  + getDatos(): String
+}
+
+class Perecedero {
+  - diasACaducar: int
+  
+  + Perecedero(codigo: int, descripcion: String, precio: double, dias: int)
+  + calcularPrecioVenta(): double
+  + toString(): String
+}
+
+class NoPerecedero {
+  - tipo: char
+  - validarTipo(tipo: char): char
+  + NoPerecedero(codigo: int, descripcion: String, precio: double, tipo: char)
+  
+  + calcularPrecioVenta(): double
+  + toString(): String
+}
+
+class Empresa {
+  + {static} main(args: String[])
+}
+
+Producto <|-- Perecedero
+Producto <|-- NoPerecedero
+@enduml
